@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: driftguard-backend
+  datasource:
+    url: ${DRIFTGUARD_DB_URL:jdbc:postgresql://localhost:5432/driftguard}
+    username: ${DRIFTGUARD_DB_USER:driftguard}
+    password: ${DRIFTGUARD_DB_PASSWORD:driftguard}
+  jpa:
+    hibernate:
+      ddl-auto: validate   # schema is owned by Flyway, not Hibernate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: ${PORT:8080}
+
+logging:
+  level:
+    com.driftguard: INFO

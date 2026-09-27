@@ -1,0 +1,563 @@
+{
+  "summary": {
+    "totalOperations": 8,
+    "totalEntries": 13,
+    "matchedEntries": 11,
+    "unmatchedEntries": 2,
+    "bodiesUnavailable": 0,
+    "byCategory": {
+      "DOCUMENTATION_GAP": 3,
+      "RESPONSE_VIOLATION": 2,
+      "REQUEST_VIOLATION": 4,
+      "NOT_EVALUATED": 2
+    },
+    "bySeverity": {
+      "HIGH": 3,
+      "MEDIUM": 4,
+      "LOW": 2,
+      "INFO": 2
+    }
+  },
+  "findings": [
+    {
+      "category": "DOCUMENTATION_GAP",
+      "type": "UNDOCUMENTED_PATH",
+      "severity": "HIGH",
+      "method": "get",
+      "pathTemplate": "/v1/tasks/42/history",
+      "statusCode": null,
+      "paramName": null,
+      "jsonPath": null,
+      "expected": "documented operation",
+      "actual": "GET /v1/tasks/42/history",
+      "count": 1,
+      "firstSeen": "2026-09-20T10:00:22.000Z",
+      "lastSeen": "2026-09-20T10:00:22.000Z",
+      "evidence": [
+        {
+          "observedPath": "/v1/tasks/42/history",
+          "observedStatus": 200,
+          "capturedAt": "2026-09-20T10:00:22.000Z",
+          "redactedRequest": {
+            "headers": {},
+            "query": [],
+            "body": null,
+            "bodyAvailable": false,
+            "bodyUnavailableReason": "missing"
+          },
+          "redactedResponse": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": [
+              {
+                "event": "created"
+              }
+            ],
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          }
+        }
+      ]
+    },
+    {
+      "category": "RESPONSE_VIOLATION",
+      "type": "MISSING_REQUIRED_FIELD",
+      "severity": "HIGH",
+      "method": "get",
+      "pathTemplate": "/tasks",
+      "statusCode": 200,
+      "paramName": null,
+      "jsonPath": "$[1].done",
+      "expected": "done",
+      "actual": "absent",
+      "count": 1,
+      "firstSeen": "2026-09-20T10:00:00.000Z",
+      "lastSeen": "2026-09-20T10:00:00.000Z",
+      "evidence": [
+        {
+          "observedPath": "/v1/tasks",
+          "observedStatus": 200,
+          "capturedAt": "2026-09-20T10:00:00.000Z",
+          "redactedRequest": {
+            "headers": {
+              "Authorization": "[REDACTED]"
+            },
+            "query": [
+              {
+                "name": "sort",
+                "value": "asc"
+              }
+            ],
+            "body": null,
+            "bodyAvailable": false,
+            "bodyUnavailableReason": "missing"
+          },
+          "redactedResponse": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": [
+              {
+                "id": 1,
+                "title": "Write RFC",
+                "done": false,
+                "priority": "high",
+                "tags": [
+                  "docs"
+                ]
+              },
+              {
+                "id": 2,
+                "title": "Ship release",
+                "priority": 5,
+                "tags": []
+              }
+            ],
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          }
+        }
+      ]
+    },
+    {
+      "category": "RESPONSE_VIOLATION",
+      "type": "TYPE_MISMATCH",
+      "severity": "MEDIUM",
+      "method": "get",
+      "pathTemplate": "/tasks",
+      "statusCode": 200,
+      "paramName": null,
+      "jsonPath": "$[1].priority",
+      "expected": "string",
+      "actual": "number",
+      "count": 1,
+      "firstSeen": "2026-09-20T10:00:00.000Z",
+      "lastSeen": "2026-09-20T10:00:00.000Z",
+      "evidence": [
+        {
+          "observedPath": "/v1/tasks",
+          "observedStatus": 200,
+          "capturedAt": "2026-09-20T10:00:00.000Z",
+          "redactedRequest": {
+            "headers": {
+              "Authorization": "[REDACTED]"
+            },
+            "query": [
+              {
+                "name": "sort",
+                "value": "asc"
+              }
+            ],
+            "body": null,
+            "bodyAvailable": false,
+            "bodyUnavailableReason": "missing"
+          },
+          "redactedResponse": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": [
+              {
+                "id": 1,
+                "title": "Write RFC",
+                "done": false,
+                "priority": "high",
+                "tags": [
+                  "docs"
+                ]
+              },
+              {
+                "id": 2,
+                "title": "Ship release",
+                "priority": 5,
+                "tags": []
+              }
+            ],
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          }
+        }
+      ]
+    },
+    {
+      "category": "DOCUMENTATION_GAP",
+      "type": "UNDOCUMENTED_QUERY_PARAM",
+      "severity": "MEDIUM",
+      "method": "get",
+      "pathTemplate": "/tasks",
+      "statusCode": null,
+      "paramName": "debug",
+      "jsonPath": null,
+      "expected": "declared query parameter",
+      "actual": "debug",
+      "count": 1,
+      "firstSeen": "2026-09-20T10:00:05.000Z",
+      "lastSeen": "2026-09-20T10:00:05.000Z",
+      "evidence": [
+        {
+          "observedPath": "/v1/tasks",
+          "observedStatus": 200,
+          "capturedAt": "2026-09-20T10:00:05.000Z",
+          "redactedRequest": {
+            "headers": {},
+            "query": [
+              {
+                "name": "sort",
+                "value": "asc"
+              },
+              {
+                "name": "debug",
+                "value": "true"
+              }
+            ],
+            "body": null,
+            "bodyAvailable": false,
+            "bodyUnavailableReason": "missing"
+          },
+          "redactedResponse": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": [
+              {
+                "id": 1,
+                "title": "Write RFC",
+                "done": false,
+                "priority": "high",
+                "tags": [
+                  "docs"
+                ]
+              }
+            ],
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          }
+        }
+      ]
+    },
+    {
+      "category": "REQUEST_VIOLATION",
+      "type": "UNEXPECTED_ADDITIONAL_PROPERTY",
+      "severity": "LOW",
+      "method": "post",
+      "pathTemplate": "/tasks",
+      "statusCode": null,
+      "paramName": null,
+      "jsonPath": "$.extra",
+      "expected": "not_present",
+      "actual": "extra",
+      "count": 1,
+      "firstSeen": "2026-09-20T10:00:10.000Z",
+      "lastSeen": "2026-09-20T10:00:10.000Z",
+      "evidence": [
+        {
+          "observedPath": "/v1/tasks",
+          "observedStatus": 201,
+          "capturedAt": "2026-09-20T10:00:10.000Z",
+          "redactedRequest": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "query": [],
+            "body": {
+              "title": "Ship drift report",
+              "priority": "low",
+              "extra": "nope"
+            },
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          },
+          "redactedResponse": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "id": 3,
+              "title": "Ship drift report",
+              "done": false,
+              "priority": "low",
+              "tags": []
+            },
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          }
+        }
+      ]
+    },
+    {
+      "category": "REQUEST_VIOLATION",
+      "type": "UNEXPECTED_ADDITIONAL_PROPERTY",
+      "severity": "LOW",
+      "method": "post",
+      "pathTemplate": "/tasks",
+      "statusCode": null,
+      "paramName": null,
+      "jsonPath": "$.password",
+      "expected": "not_present",
+      "actual": "password",
+      "count": 1,
+      "firstSeen": "2026-09-20T10:00:12.000Z",
+      "lastSeen": "2026-09-20T10:00:12.000Z",
+      "evidence": [
+        {
+          "observedPath": "/v1/tasks",
+          "observedStatus": 201,
+          "capturedAt": "2026-09-20T10:00:12.000Z",
+          "redactedRequest": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "query": [],
+            "body": {
+              "title": "Login helper",
+              "priority": "high",
+              "password": "[REDACTED]"
+            },
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          },
+          "redactedResponse": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "id": 4,
+              "title": "Login helper",
+              "done": false,
+              "priority": "high",
+              "tags": []
+            },
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          }
+        }
+      ]
+    },
+    {
+      "category": "DOCUMENTATION_GAP",
+      "type": "UNDOCUMENTED_STATUS_CODE",
+      "severity": "MEDIUM",
+      "method": "get",
+      "pathTemplate": "/tasks/{taskId}",
+      "statusCode": 500,
+      "paramName": null,
+      "jsonPath": null,
+      "expected": "documented status code",
+      "actual": "500",
+      "count": 1,
+      "firstSeen": "2026-09-20T10:00:18.000Z",
+      "lastSeen": "2026-09-20T10:00:18.000Z",
+      "evidence": [
+        {
+          "observedPath": "/v1/tasks/42",
+          "observedStatus": 500,
+          "capturedAt": "2026-09-20T10:00:18.000Z",
+          "redactedRequest": {
+            "headers": {},
+            "query": [],
+            "body": null,
+            "bodyAvailable": false,
+            "bodyUnavailableReason": "missing"
+          },
+          "redactedResponse": {
+            "headers": {},
+            "body": null,
+            "bodyAvailable": false,
+            "bodyUnavailableReason": "non_json_content_type"
+          }
+        }
+      ]
+    },
+    {
+      "category": "NOT_EVALUATED",
+      "type": "NOT_EVALUATED_SCHEMA",
+      "severity": "INFO",
+      "method": "get",
+      "pathTemplate": "/tasks/{taskId}/comments",
+      "statusCode": 200,
+      "paramName": null,
+      "jsonPath": "$[0].author",
+      "expected": "oneOf_anyOf_not_unsupported",
+      "actual": "string",
+      "count": 1,
+      "firstSeen": "2026-09-20T10:00:20.000Z",
+      "lastSeen": "2026-09-20T10:00:20.000Z",
+      "evidence": [
+        {
+          "observedPath": "/v1/tasks/42/comments",
+          "observedStatus": 200,
+          "capturedAt": "2026-09-20T10:00:20.000Z",
+          "redactedRequest": {
+            "headers": {},
+            "query": [],
+            "body": null,
+            "bodyAvailable": false,
+            "bodyUnavailableReason": "missing"
+          },
+          "redactedResponse": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": [
+              {
+                "id": 9,
+                "taskId": 42,
+                "body": "Looks good",
+                "author": "Alice"
+              }
+            ],
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          }
+        }
+      ]
+    },
+    {
+      "category": "REQUEST_VIOLATION",
+      "type": "NULL_NOT_ALLOWED",
+      "severity": "MEDIUM",
+      "method": "patch",
+      "pathTemplate": "/tasks/{taskId}",
+      "statusCode": null,
+      "paramName": null,
+      "jsonPath": "$.assignee",
+      "expected": "object",
+      "actual": "null",
+      "count": 1,
+      "firstSeen": "2026-09-20T10:00:30.000Z",
+      "lastSeen": "2026-09-20T10:00:30.000Z",
+      "evidence": [
+        {
+          "observedPath": "/v1/tasks/42",
+          "observedStatus": 200,
+          "capturedAt": "2026-09-20T10:00:30.000Z",
+          "redactedRequest": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "query": [],
+            "body": {
+              "title": "Existing task (renamed)",
+              "assignee": null
+            },
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          },
+          "redactedResponse": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "id": 42,
+              "title": "Existing task (renamed)",
+              "done": true,
+              "priority": "medium",
+              "tags": [
+                "ops"
+              ]
+            },
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          }
+        }
+      ]
+    },
+    {
+      "category": "REQUEST_VIOLATION",
+      "type": "MISSING_REQUIRED_FIELD",
+      "severity": "HIGH",
+      "method": "post",
+      "pathTemplate": "/tasks/{taskId}/comments",
+      "statusCode": null,
+      "paramName": null,
+      "jsonPath": "$.author",
+      "expected": "author",
+      "actual": "absent",
+      "count": 1,
+      "firstSeen": "2026-09-20T10:00:32.000Z",
+      "lastSeen": "2026-09-20T10:00:32.000Z",
+      "evidence": [
+        {
+          "observedPath": "/v1/tasks/42/comments",
+          "observedStatus": 201,
+          "capturedAt": "2026-09-20T10:00:32.000Z",
+          "redactedRequest": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "query": [],
+            "body": {
+              "id": 10,
+              "taskId": 42,
+              "body": "hi there"
+            },
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          },
+          "redactedResponse": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "id": 10,
+              "taskId": 42,
+              "body": "hi there",
+              "author": "Bob"
+            },
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          }
+        }
+      ]
+    },
+    {
+      "category": "NOT_EVALUATED",
+      "type": "NOT_EVALUATED_SCHEMA",
+      "severity": "INFO",
+      "method": "post",
+      "pathTemplate": "/tasks/{taskId}/comments",
+      "statusCode": 201,
+      "paramName": null,
+      "jsonPath": "$.author",
+      "expected": "oneOf_anyOf_not_unsupported",
+      "actual": "string",
+      "count": 1,
+      "firstSeen": "2026-09-20T10:00:32.000Z",
+      "lastSeen": "2026-09-20T10:00:32.000Z",
+      "evidence": [
+        {
+          "observedPath": "/v1/tasks/42/comments",
+          "observedStatus": 201,
+          "capturedAt": "2026-09-20T10:00:32.000Z",
+          "redactedRequest": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "query": [],
+            "body": {
+              "id": 10,
+              "taskId": 42,
+              "body": "hi there"
+            },
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          },
+          "redactedResponse": {
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "id": 10,
+              "taskId": 42,
+              "body": "hi there",
+              "author": "Bob"
+            },
+            "bodyAvailable": true,
+            "bodyUnavailableReason": null
+          }
+        }
+      ]
+    }
+  ]
+}
