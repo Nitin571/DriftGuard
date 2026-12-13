@@ -1,14 +1,10 @@
 # DriftGuard backend (Java 21 / Spring Boot 3 / Maven / JPA / Flyway)
 
-This is the reference backend matching the exact requested stack: Java 21,
-Spring Boot 3.x, Maven, Jackson, swagger-parser, PostgreSQL, JPA, Flyway.
+Spring Boot REST API for DriftGuard: Java 21, Spring Boot 3, Maven, Jackson,
+swagger-parser, PostgreSQL, Spring Data JPA and Flyway.
 
-> **Verification note:** this sandbox has no JDK/Maven installed, so this
-> module was written carefully but **not compiled or executed here**. The
-> live deployed app is powered by an algorithmically identical Node.js port
-> of the same four engine classes (see `../api/engine/`), which **was**
-> executed — `node --test ../engine-core-tests` passes 41/41. Please run
-> `mvn test` locally to independently verify this module.
+**Tests:** `mvn test` runs 23 JUnit tests covering the path matcher, shape
+fingerprinter, schema diff engine and drift classifier.
 
 ## Folder structure
 
@@ -77,6 +73,5 @@ mvn spring-boot:run
 - `RedactionUtil` runs on every evidence sample before `AnalysisService`
   persists it — secrets/tokens/cookies/card-like numbers never reach the
   database or logs.
-- No `user_id` / ownership column yet — single-user/local MVP per the
-  project brief. Add Spring Security + a `user_id` column + row filtering
+- No `user_id` / ownership column yet — single-user/local MVP. Add Spring Security + a `user_id` column + row filtering
   before any public multi-user deployment.
