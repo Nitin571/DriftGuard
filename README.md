@@ -8,6 +8,8 @@ parts of a schema that the analyzer deliberately does not evaluate.
 Raw OpenAPI and HAR uploads are parsed in memory; only the aggregated report
 and redacted evidence samples are stored.
 
+**Tech stack:** Java 21 · Spring Boot 3 · Spring Data JPA · PostgreSQL · Flyway · React · TypeScript · Vite
+
 ## What is in this repository
 
 - `backend/` — a **Java 21 / Spring Boot 3** REST API with the analysis
